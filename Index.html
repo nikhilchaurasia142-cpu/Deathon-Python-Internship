@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil | Python Projects</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+}
+header{
+text-align:center;
+padding:65px 20px;
+background:linear-gradient(135deg,#1e3a8a,#312e81);
+}
+header h1{font-size:38px;margin-bottom:12px}
+header p{color:#dbeafe;font-size:16px}
+.container{
+max-width:1000px;
+margin:40px auto;
+padding:20px;
+}
+h2{text-align:center;margin-bottom:30px}
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+}
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+border:1px solid #334155;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-7px);
+border-color:#60a5fa;
+}
+.card h3{color:#60a5fa;margin-bottom:15px}
+.card p{color:#cbd5e1;line-height:1.6;margin-bottom:20px}
+.tag{
+display:inline-block;
+background:#334155;
+padding:6px 10px;
+border-radius:20px;
+font-size:12px;
+margin-bottom:18px;
+}
+.card a{
+display:inline-block;
+background:#2563eb;
+color:white;
+text-decoration:none;
+padding:10px 16px;
+border-radius:8px;
+}
+.card a:hover{background:#1d4ed8}
+footer{
+text-align:center;
+padding:25px;
+color:#94a3b8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Welcome to My Portfolio</h1>
+<p>Hi, I'm Nikhil | Python Developer</p>
+<p>Explore My Python Internship Projects</p>
+</header>
+
+<div class="container">
+<h2>My Projects</h2>
+
+<div class="projects">
+
+<div class="card">
+<h3>01. Chatbot</h3>
+<span class="tag">Python</span>
+<p>A rule-based chatbot that interacts with users and gives automatic responses.</p>
+<a href="Chatbox.py" target="_blank">View Project</a>
+</div>
+
+<div class="card">
+<h3>02. Hangman Game</h3>
+<span class="tag">Python Game</span>
+<p>A fun word guessing game where users guess hidden words letter by letter.</p>
+<a href="hangman.py" target="_blank">View Project</a>
+</div>
+
+<div class="card">
+<h3>03. File Organizer</h3>
+<span class="tag">Python Automation</span>
+<p>A Python program that organizes files into folders based on their file types.</p>
+<a href="organizer.py" target="_blank">View Project</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>Created by Nikhil | Python Internship Portfolio</p>
+</footer>
+
+</body>
+</html>
