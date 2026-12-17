@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil AI Chatbot</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1120;
+ color:white;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+}
+header{
+ padding:20px;
+ text-align:center;
+ background:#111c32;
+ border-bottom:1px solid #263449;
+}
+header h1{margin:0;color:#60a5fa}
+header p{color:#94a3b8;margin:8px 0 0}
+.container{
+ width:100%;
+ max-width:750px;
+ margin:30px auto;
+ padding:0 15px;
+ flex:1;
+}
+.chatbox{
+ background:#172338;
+ border:1px solid #334155;
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 15px 40px #0005;
+}
+.chat-header{
+ padding:17px;
+ background:#1e293b;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.avatar{
+ width:45px;height:45px;
+ border-radius:13px;
+ background:#2563eb;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+}
+.chat-header h3{margin:0 0 5px}
+.status{color:#4ade80;font-size:12px}
+.messages{
+ height:420px;
+ overflow-y:auto;
+ padding:20px;
+ display:flex;
+ flex-direction:column;
+ gap:16px;
+}
+.message{max-width:85%}
+.message .name{
+ font-size:11px;
+ color:#94a3b8;
+ margin-bottom:6px;
+}
+.message .bubble{
+ padding:13px 16px;
+ border-radius:14px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.bot{align-self:flex-start}
+.bot .bubble{background:#263449;border-bottom-left-radius:3px}
+.user{align-self:flex-end}
+.user .name{text-align:right}
+.user .bubble{
+ background:#2563eb;
+ border-bottom-right-radius:3px;
+}
+.quick{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ padding:0 18px 15px;
+}
+.quick button{
+ background:#263449;
+ color:#bfdbfe;
+ border:1px solid #475569;
+ border-radius:20px;
+ padding:8px 12px;
+ cursor:pointer;
+}
+.quick button:hover{background:#334155}
+.input-area{
+ display:flex;
+ gap:10px;
+ padding:15px;
+ border-top:1px solid #334155;
+ background:#1e293b;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #475569;
+ background:#0f172a;
+ color:white;
+ outline:none;
+ font-size:15px;
+}
+input:focus{border-color:#60a5fa}
+.send{
+ background:#2563eb;
+ border:0;
+ color:white;
+ padding:0 20px;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:17px;
+}
+.send:hover{background:#1d4ed8}
+.actions{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ padding:14px;
+}
+.actions button{
+ background:transparent;
+ color:#94a3b8;
+ border:1px solid #475569;
+ border-radius:8px;
+ padding:8px 14px;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ color:#64748b;
+ padding:20px;
+ font-size:13px;
+}
+@media(max-width:500px){
+ .container{margin:15px auto}
+ .messages{height:400px}
+ header h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🤖 Nikhil AI Assistant</h1>
+<p>Your Personal Rule-Based Python Chatbot</p>
+</header>
+
+<div class="container">
+<div class="chatbox">
+
+<div class="chat-header">
+<div class="avatar">🤖</div>
+<div>
+<h3>Python Assistant</h3>
+<div class="status">● Online · Ready to help</div>
+</div>
+</div>
+
+<div class="messages" id="messages">
+<div class="message bot">
+<div class="name">AI ASSISTANT</div>
+<div class="bubble">
+Hello! Welcome to my chatbot. 👋<br>
+How can I help you today?
+</div>
+</div>
+</div>
+
+<div class="quick">
+<button onclick="quickSend('Hello')">Hello</button>
+<button onclick="quickSend('Who are you?')">Who are you?</button>
+<button onclick="quickSend('Tell me about Python')">Python</button>
+<button onclick="quickSend('Help')">Help</button>
+</div>
+
+<div class="input-area">
+<input id="userInput" type="text"
+placeholder="Type your message..."
+autocomplete="off">
+<button class="send" onclick="sendMessage()">➤</button>
+</div>
+
+<div class="actions">
+<button onclick="clearChat()">Clear Chat</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>Created by Nikhil | Python Internship Project</p>
+<p>Rule-Based Chatbot · HTML · CSS · JavaScript</p>
+</footer>
+
+<script>
+function getReply(message){
+ message=message.toLowerCase().trim();
+
+ if(["hello","hi","hey"].includes(message)){
+  return "Hello! How can I help you?";
+ }
+ else if(message.includes("your name") ||
+         message.includes("who are you")){
+  return "I am a simple rule-based Python assistant.";
+ }
+ else if(message.includes("python")){
+  return "Python is a popular programming language.";
+ }
+ else if(message.includes("college")){
+  return "All the best for your studies!";
+ }
+ else if(message.includes("help")){
+  return "You can ask me about Python, my name, or college.";
+ }
+ else if(["bye","exit","quit"].includes(message)){
+  return "Goodbye! Thanks for chatting with me. 👋";
+ }
+ else{
+  return "Sorry, I do not know that yet. Try asking about Python or say help.";
+ }
+}
+
+function addMessage(message,type){
+ const messages=document.getElementById("messages");
+ const item=document.createElement("div");
+ item.className="message "+type;
+
+ const name=document.createElement("div");
+ name.className="name";
+ name.textContent=type==="user"?"YOU":"AI ASSISTANT";
+
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.textContent=message;
+
+ item.appendChild(name);
+ item.appendChild(bubble);
+ messages.appendChild(item);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById("userInput");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ addMessage(message,"user");
+ input.value="";
+
+ const reply=getReply(message);
+
+ setTimeout(()=>{
+  addMessage(reply,"bot");
+ },300);
+}
+
+function quickSend(message){
+ document.getElementById("userInput").value=message;
+ sendMessage();
+}
+
+function clearChat(){
+ document.getElementById("messages").innerHTML="";
+ addMessage("Hello! Welcome back. How can I help you?","bot");
+}
+
+document.getElementById("userInput").addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+
+</body>
+</html>
